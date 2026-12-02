@@ -29,6 +29,10 @@ elseif(LINUX)
         find_package(OpenGL REQUIRED)
         target_link_libraries(Nilib PUBLIC glfw glad OpenGL::GL)
     endif()
+elseif(APPLE)
+    if (HIGHS)
+        target_link_libraries(Nilib PUBLIC highs::highs)
+    endif()
 endif()
 
 # Include headers
