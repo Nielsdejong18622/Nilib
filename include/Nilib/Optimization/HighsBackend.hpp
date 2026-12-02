@@ -4,7 +4,7 @@
 #include "Nilib/Optimization/MixedIntegerLinearProgram.hpp"
 #include "Nilib/Core/Assert.hpp"
 #ifdef HIGHS
-#include "Highs.h"
+#include "highs/Highs.h"
 
 namespace Nilib
 {
