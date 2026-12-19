@@ -16,7 +16,7 @@ struct DemoSolution : public Nilib::ALNS::Solution
     float objective() const override
     {
         // Simple convex problem.
-        return (x - 5.0f) * (x - 5.0f) + (y - 15.0f) * (y - 15.0f);
+        return (x - 5.0f) * (x - 5.0f) + (y - 15.0f) * (y - 15.0f) - 10.0;
 
         // Rastrigin function.
         // return 20 + x * x + y * y - 10 * (cos(6.28 * x) + cos(6.28 * y));

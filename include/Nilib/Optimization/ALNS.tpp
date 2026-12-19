@@ -154,7 +154,7 @@ ALNSHistory Solver<Solution>::solve_internal(size_t thread_id, Solution &global_
         float next_obj = incumbent_local.objective();
         violation = incumbent_local.violation();
 
-        float delta = (next_obj - current_obj) / current_obj;
+        float delta = (next_obj - current_obj) / std::abs(current_obj);
         float anneal_prob = anneal_probability(delta, complete_perc);
 
         // Log this iteration.

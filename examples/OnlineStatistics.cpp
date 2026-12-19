@@ -8,7 +8,23 @@ int main()
     Nilib::RNG::seed(126);
 
     LOG_DEBUG("Online statistics demo.");
-    RunningStats stats, stats2;
+    RunningStats stats, stats2, stats3;
+
+
+    stats3.push(1);
+    stats3.push(3);
+    CORE_ASSERT(stats3.n() == 2);
+    CORE_ASSERT(stats3.mean() == 2.0f);
+    CORE_ASSERT(stats3.variance() == 2.0f);
+
+    RunningStats stats4;
+    RunningStats stats5;
+    stats4.push(1);
+    stats5.push(3);
+    stats3 = stats4 + stats5;
+    CORE_ASSERT(stats3.n() == 2);
+    CORE_ASSERT(stats3.mean() == 2.0f);
+    CORE_ASSERT(stats3.variance() == 2.0f);
 
     stats.push(5);
     stats.push(127);
