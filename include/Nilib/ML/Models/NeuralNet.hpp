@@ -60,6 +60,51 @@ namespace Nilib
         mlp3.learnables(add);
     }
 
+    template <typename InnerLayer = LeakyRelu, typename OutputLayer = Relu>
+    class NeuralNetSmall : public Module
+    {
+    public:
+        NeuralNetSmall(CNode &x, size_t const x_col, size_t const hidden1, size_t const hidden2, size_t const outputdim);
+
+        void evaluate() override;
+        void derive(Nilib::Matrixf const &seed) override;
+        void learnables(Weights &add) override;
+
+    public:
+        MultilayerPerceptron mlp1;
+        InnerLayer mlp1_act;
+        MultilayerPerceptron mlp3;
+        OutputLayer mlp3_act;
+    };
+
+    template <typename InnerLayer, typename OutputLayer>
+    NeuralNetSmall<InnerLayer, OutputLayer>::NeuralNetSmall(CNode &x, size_t const x_col, size_t const hidden1, size_t const hidden2, size_t const outputdim)
+        : mlp1(x, x_col, hidden1),
+          mlp1_act(mlp1),
+          mlp3(mlp1_act, hidden2, outputdim),
+          mlp3_act(mlp3)
+    {
+    }
+
+    template <typename InnerLayer, typename OutputLayer>
+    void NeuralNetSmall<InnerLayer, OutputLayer>::evaluate()
+    {
+        mlp3_act.evaluate();
+        this->value = mlp3_act.value;
+    }
+    template <typename InnerLayer, typename OutputLayer>
+    void NeuralNetSmall<InnerLayer, OutputLayer>::derive(Nilib::Matrixf const &seed)
+    {
+        mlp3_act.derive(seed);
+    }
+
+    template <typename InnerLayer, typename OutputLayer>
+    void NeuralNetSmall<InnerLayer, OutputLayer>::learnables(Weights &add)
+    {
+        mlp1.learnables(add);
+        mlp3.learnables(add);
+    }
+
 } // namespace Nilib
 
 #endif
